@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parfümün - المفضلة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #fdfaf7;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+h1.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    color: #000;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    margin: 0;
+    text-decoration: none;
+}
+h2 {
+    text-align: center;
+    color: #444;
+}
+
+.favorites-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    gap: 10px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    text-align: center;
+}
+
+.product-card p {
+    margin: 5px 0;
+    color: #666;
+    text-align: center;
+}
+
+.remove-btn {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.remove-btn:hover {
+    background-color: #c9302c;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-bar">
+        <a href="index.html" style="text-decoration: none;">
+            <h1 class="logo">Parfümün</h1>
+        </a>
+    </div>
+</header>
+
+<h2>قائمة المفضلة</h2>
+
+<div class="favorites-container" id="favoritesContainer">
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const favoritesContainer = document.getElementById('favoritesContainer');
+        let favorites = JSON.parse(localStorage.getItem('parfumen_favorites')) || [];
+
+        function displayFavorites() {
+            favoritesContainer.innerHTML = '';
+            if (favorites.length === 0) {
+                favoritesContainer.innerHTML = '<p style="text-align: center; color: #888;">قائمة المفضلة فارغة حاليًا. أضف بعض المنتجات!</p>';
+            } else {
+                favorites.forEach((product, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <img src="${product.images[0]}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>السعر: ${product.price}₺</p>
+                        <button class="remove-btn" data-index="${index}">حذف من المفضلة</button>
+                    `;
+                    favoritesContainer.appendChild(card);
+                });
+            }
+        }
+
+        favoritesContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-btn')) {
+                const indexToRemove = e.target.dataset.index;
+                favorites.splice(indexToRemove, 1);
+                localStorage.setItem('parfumen_favorites', JSON.stringify(favorites));
+                displayFavorites();
+                alert('تم حذف المنتج من المفضلة.');
+            }
+        });
+
+        displayFavorites();
+    });
+</script>
+
+</body>
+</html>
